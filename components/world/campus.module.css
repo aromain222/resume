@@ -625,6 +625,25 @@
   font-size: 15px;
 }
 @media (max-width: 899px) {
+  .viewport { height: min(62svh, 540px); min-height: 340px; }
+  .toolbar { flex-wrap: wrap; font-size: 14px; }
+  .toolbar > div { flex-wrap: wrap; gap: 16px; }
+  .toolbar button, .mapDestination, .iconButton, .quickLinks button,
+  .quickLinks summary, .links a, .continueButton { min-height: 44px; }
+  .iconButton { min-width: 44px; }
+  .map { inset: 8px; width: auto; max-height: calc(100% - 16px); overscroll-behavior: contain; }
+  .mapDestination { font-size: 16px; text-align: left; }
+  .sceneCaption { top: 12px; left: 12px; font-size: 10px; }
+  .viewport :global(.campus-label),
+  .viewport :global(.campus-label.is-discovery),
+  .viewport :global(.campus-label.is-discovery:not(.is-active):not(:hover):not(:focus-visible)) {
+    min-width: 44px; min-height: 44px;
+  }
+  .footer { font-size: 13px; line-height: 1.6; }
+  .quickLinks { gap: 12px 20px; }
+  .quickLinks details { font-size: 14px; }
+  .directory button > span > span { font-size: 15px; }
+  .searchInput { font-size: 16px; }
   .world {
     padding: 64px 24px 40px;
   }
@@ -640,8 +659,11 @@
     line-height: 1.65;
   }
   .panel {
-    padding: 18px 24px 32px;
+    padding: max(18px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
   }
+  .panelTop { position: sticky; top: -18px; background: var(--color-stage-raised); z-index: 2; margin-bottom: 24px; }
   .panel h2 {
     font-size: 30px;
   }

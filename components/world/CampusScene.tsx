@@ -177,7 +177,8 @@ function Walker({ paused, reducedMotion, travel, onNearby, viewport }: Props) {
             : Math.sin(state.clock.elapsedTime * 12 + i * Math.PI) *
               Math.min(speed * 0.09, 0.5);
       });
-    const framing = Math.max(1, 1.7 / (size.width / size.height));
+    // On narrow screens show the local neighborhood; Map reaches the rest.
+    const framing = size.width < 600 ? 1 : Math.max(1, 1.7 / (size.width / size.height));
     target.current.set(
       p.x * 0.65 + 40 * framing,
       44 * framing,

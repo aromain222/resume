@@ -219,6 +219,7 @@ function DetailPanel({
 export default function CampusExplorer() {
   const viewport = useRef<HTMLDivElement>(null);
   const [desktop, setDesktop] = useState(false);
+  const [touchWorld, setTouchWorld] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -258,7 +259,7 @@ export default function CampusExplorer() {
   const [selected, setSelected] = useState<CampusStop | null>(null);
   const [travel, setTravel] = useState<TravelRequest | null>(null);
   const sequence = useRef(0);
-  const show3D = desktop && !failed && !listMode;
+  const show3D = (desktop || touchWorld) && !failed && !listMode;
   const active = campus.find(
     (stop) => stop.id === (hovered ?? (engaged ? nearby : null)),
   );
@@ -350,15 +351,18 @@ export default function CampusExplorer() {
           viewport.current?.focus({ preventScroll: true });
         }}>Start here: Amherst College <ArrowRight size={14} /></button> : <span>{show3D ? "Explore at your own pace" : "Find a place"}</span>}
         <div>
-          {desktop && !failed && (
+          {!failed && (
             <button
               onClick={() => {
-                setListMode(!listMode);
+                if (!desktop && !touchWorld) {
+                  setTouchWorld(true);
+                  setListMode(false);
+                } else setListMode(!listMode);
                 setReady(false);
                 setMapOpen(false);
               }}
             >
-              {listMode ? "Explore in 3D" : "Browse as a list"}
+              {!show3D ? "Explore in 3D" : "Browse as a list"}
             </button>
           )}
           {show3D && (
@@ -366,7 +370,7 @@ export default function CampusExplorer() {
               aria-expanded={mapOpen}
               onClick={() => setMapOpen(!mapOpen)}
             >
-              <Map size={16} /> Map <kbd>M</kbd>
+              <Map size={16} /> Map {desktop && <kbd>M</kbd>}
             </button>
           )}
         </div>
@@ -377,7 +381,7 @@ export default function CampusExplorer() {
           className={styles.viewport}
           tabIndex={0}
           role="region"
-          aria-label="Interactive campus. Click here, then use WASD or arrow keys to move, E to explore, M for map."
+          aria-label={desktop ? "Interactive campus. Click here, then use WASD or arrow keys to move, E to explore, M for map." : "Interactive campus. Tap a building or dot to explore. Tap the ground to walk, or use Map to travel."}
           onPointerDown={(event) => {
             setEngaged(true);
             if (
@@ -436,7 +440,7 @@ export default function CampusExplorer() {
           <div className={styles.sceneCaption} aria-hidden="true">
             AMHERST ’27 · AVERY ROMAIN
           </div>
-          {active && !mapOpen && !selected && (
+          {desktop && active && !mapOpen && !selected && (
             <aside
               className={styles.preview}
               aria-label="Destination preview"
@@ -558,6 +562,7 @@ export default function CampusExplorer() {
                           });
                           setHovered(null);
                           setMapOpen(false);
+                          if (!desktop) select(stop);
                           viewport.current?.focus({ preventScroll: true });
                         }}
                       >
@@ -603,11 +608,11 @@ export default function CampusExplorer() {
       )}
       {show3D && (
         <div className={styles.footer}>
-          <span>Hover a dot to discover a place. Click the campus to walk.</span>
-          <span>
+          <span>{desktop ? "Hover a dot to discover a place. Click the campus to walk." : "Tap a building or dot to explore. Tap the ground to walk. Use Map to visit any place."}</span>
+          {desktop && <span>
             <kbd>WASD</kbd> / arrows · Move <kbd>E</kbd> Explore <kbd>M</kbd>{" "}
             Map <kbd>Esc</kbd> Close
-          </span>
+          </span>}
         </div>
       )}
       {show3D && (
