@@ -23,7 +23,7 @@ export default function Hero() {
         className="pointer-events-none absolute right-2 top-24 z-0 sm:hidden"
       >
         <Image
-          src="/images/avatar-quarterzip.png"
+          src="/images/avatar-quarterzip.webp"
           alt="Illustrated portrait of Avery Romain in a quarter-zip"
           width={512}
           height={768}
@@ -39,7 +39,7 @@ export default function Hero() {
         className="pointer-events-none absolute bottom-0 right-[max(1.5rem,6vw)] z-0 hidden sm:block"
       >
         <Image
-          src="/images/avatar-quarterzip.png"
+          src="/images/avatar-quarterzip.webp"
           alt="Illustrated portrait of Avery Romain in a quarter-zip"
           width={512}
           height={768}
@@ -56,13 +56,13 @@ export default function Hero() {
           transition={{ duration: 0.4, ease, delay: 0.04 }}
           className="type-label mb-7 max-w-[16rem] text-[13px] text-maroon sm:max-w-none"
         >
-          Amherst College &rsquo;27 &middot; D-line &middot; Four live apps
+          Amherst College &rsquo;27 &middot; D-line &middot; Open to 2027 solutions roles
         </motion.p>
 
         <h1 className="type-display text-[clamp(3rem,7.5vw,7rem)] text-bone">
           <span className="block overflow-hidden">
             <motion.span
-              initial={reduceMotion ? false : { transform: "translateY(108%)" }}
+              initial={false}
               animate={{ transform: "translateY(0%)" }}
               transition={{ duration: 0.62, ease, delay: 0.06 }}
               className="block"
@@ -72,7 +72,7 @@ export default function Hero() {
           </span>
           <span className="block overflow-hidden">
             <motion.span
-              initial={reduceMotion ? false : { transform: "translateY(108%)" }}
+              initial={false}
               animate={{ transform: "translateY(0%)" }}
               transition={{ duration: 0.62, ease, delay: 0.14 }}
               className="block"
@@ -90,9 +90,10 @@ export default function Hero() {
         >
           <div className="flex max-w-[46ch] flex-col items-start gap-7">
             <p className="text-base leading-[1.7] text-bone-soft sm:text-lg">
-              I study political science at Amherst and play on the defensive
-              line. I also build software. Four apps so far, all of them live.
-              Open the Work tab and use one right now.
+              I&rsquo;m a senior at Amherst and a defensive lineman who builds AI
+              tools for finance and football. I&rsquo;m looking for 2027 solutions
+              and deployment strategist roles. Three of my apps are live: open
+              the Work tab and try one.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Magnetic>
@@ -105,10 +106,10 @@ export default function Hero() {
               </Magnetic>
               <Magnetic>
                 <button
-                  onClick={() => goTo("world")}
+                  onClick={() => goTo("work")}
                   className="type-label pressable cursor-pointer border border-line px-7 py-4 text-[12px] text-bone hover:border-maroon hover:text-maroon"
                 >
-                  Enter world &rarr;
+                  See the work &rarr;
                 </button>
               </Magnetic>
               <a

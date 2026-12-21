@@ -46,11 +46,11 @@ export default function OpengraphImage() {
             Avery Romain
           </div>
           <div style={{ fontSize: 30, marginTop: 26, color: boneSoft, maxWidth: 820, lineHeight: 1.45 }}>
-            Senior at Amherst. Four live apps. Also plays D-line.
+            Amherst ’27 · AI tools for finance and football · Open to solutions roles
           </div>
         </div>
         <div style={{ display: "flex", gap: 28, fontSize: 23, color: boneSoft }}>
-          <div>CapitalBase</div>
+          <div>TrenchVision</div>
           <div>Stackwise</div>
           <div>Transfer Portal</div>
           <div>DataChat</div>

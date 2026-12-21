@@ -34,7 +34,7 @@ export const projects: Project[] = [
     title: "Transfer Portal",
     tagline: "A faster way to find transfer targets.",
     description:
-      "College staffs use it to work the portal. You set the position needs, it ranks who fits, and the shortlist stays in one place.",
+      "Built for college staffs working the portal. You set the position needs, it ranks who fits, and the shortlist stays in one place.",
     url: "https://jal-football.vercel.app",
     image: "/work/portal.png",
     alt: "The Transfer Portal dashboard: 638 indexed players, active position needs, and a shortlist of six.",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     title: "AML Sentinel",
     tagline: "An investigator and a skeptic argue it out before a human decides.",
     description:
-      "Takes a transaction-monitoring alert and walks it from evidence to a human-reviewed disposition. A Context Builder, Pattern Analyst, and Investigator build the case; a Skeptic agent independently argues against escalation; a Reviewer weighs both sides. Every finding cites its evidence, and the final call stays with a person.",
+      "Takes a flagged transaction from an anti-money-laundering system and has AI agents build the case for escalating it while a separate skeptic agent argues against. Every finding cites its evidence, and a person makes the final call.",
     placeholderTag: "Analyst · Investigator · Skeptic · Reviewer",
     pipeline: [
       "Alert",
@@ -110,15 +110,15 @@ export type ExperienceStop = {
 
 export const experience: ExperienceStop[] = [
   {
-    period: "2015",
+    period: "2023",
     company: "Menlo School",
-    role: "High school",
+    role: "High school graduate",
     detail: "Where I got serious about school, football, and what I wanted to build.",
   },
   {
     period: "2020",
     company: "Basketball camp",
-    role: "Founder",
+    role: "Organizer",
     detail: "My first experience organizing something for other people.",
   },
   {
@@ -178,13 +178,13 @@ export const experience: ExperienceStop[] = [
   {
     period: "Now",
     company: "Murj",
-    role: "AI implementation engineer",
+    role: "AI solutions architect · intern, now part-time",
     detail: "Making finance work less manual.",
     now: true,
     bullets: [
-      "Built internal tools that take repetitive finance work off the team's plate",
-      "Automated AR reporting and monthly rollover from Sage 50 data",
-      "Worked with the finance team to map and automate the workflow end-to-end",
+      "Deployed automation pipelines and LLM agents across multiple departments",
+      "Automated accounts-receivable (AR) reporting and the monthly rollover from Sage 50 accounting data",
+      "Built executive reporting dashboards and a central, investor-ready financial hub",
     ],
     pipeline: ["Sage 50 data", "AR reporting", "Monthly rollover"],
   },

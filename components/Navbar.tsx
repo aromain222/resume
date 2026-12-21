@@ -44,7 +44,7 @@ export default function Navbar({
           role="tablist"
           aria-label="Sections"
           onKeyDown={onKeyDown}
-          className="order-3 -mx-6 mt-2 flex w-[calc(100%+3rem)] min-w-0 items-center overflow-x-auto [scrollbar-width:none] border-t border-line px-4 sm:order-2 sm:mx-0 sm:mt-0 sm:w-auto sm:border-0 sm:px-0"
+          className="order-3 -mx-6 mt-2 flex w-[calc(100%+3rem)] min-w-0 items-center overflow-x-auto [scrollbar-width:none] [mask-image:linear-gradient(to_right,black_82%,transparent)] sm:[mask-image:none] border-t border-line px-4 sm:order-2 sm:mx-0 sm:mt-0 sm:w-auto sm:border-0 sm:px-0"
         >
             {TABS.map((tab) => {
               const current = tab.id === active;

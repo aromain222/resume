@@ -77,7 +77,7 @@ export default function NotionAvatar() {
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2/3 h-5 bg-black blur-xl rounded-full translate-y-3"
         />
         <Image
-          src="/images/avatar-quarterzip.png"
+          src="/images/avatar-quarterzip.webp"
           alt="Avery Romain"
           width={420}
           height={640}

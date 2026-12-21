@@ -135,8 +135,41 @@ export default function WhatImBuilding() {
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <SectionHeading>The work</SectionHeading>
         <p className="max-w-[34ch] pb-2 text-[14px] leading-[1.6] text-bone-soft">
-          Three of the four are open to anyone. Click a screenshot and try it.
+          Things I&rsquo;ve built across football, finance, and data. Three are live
+          for you to try; two are private demos I can walk you through.
         </p>
+      </div>
+
+      <div className="mb-20 grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-end lg:gap-14">
+        <video
+          className="aspect-video w-full border border-line bg-stage-raised"
+          controls
+          playsInline
+          preload="metadata"
+          poster="/work/trenchvision-poster.jpg"
+          aria-label="TrenchVision football film review demo"
+          src="/work/trenchvision-demo.mp4"
+        >
+          Your browser does not support embedded video. <a href="/work/trenchvision-demo.mp4">Download the demo</a>.
+        </video>
+        <div>
+          <p className="type-label text-[10px] text-maroon">FOOTBALL · COMPUTER VISION · IN PROGRESS</p>
+          <h3 className="type-display mt-4 text-[clamp(2rem,4vw,3.25rem)] text-bone">TrenchVision</h3>
+          <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.7] text-bone-soft">
+            A film-review tool for offensive holding. It tracks every lineman&rsquo;s
+            skeleton on game film or a live broadcast, about 15 frames a second on a
+            laptop, then measures hand placement, contact, and whether a defender gets
+            pulled off his path. When the pattern looks like a hold, it flags the
+            blocker and explains why, so a coach knows exactly where to look.
+          </p>
+          <p className="mt-4 max-w-[46ch] text-[13px] leading-[1.7] text-bone-faint">
+            Early research, not a referee: the flags aren&rsquo;t reliable enough for
+            real calls yet, and I&rsquo;m building a coach-reviewed dataset to measure
+            accuracy. This demo shows selected plays, reviewed offline, with player
+            tags and close-ups added for viewing. Built with pose estimation, OpenCV,
+            and Python, plus an AI model that reviews flagged clips.
+          </p>
+        </div>
       </div>
 
       <ProjectBlock project={lead} large priority />

@@ -16,14 +16,15 @@ import { TabNavigationProvider } from "./TabNavigationContext";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export const TABS = [
+  // Recruiter path first; the interactive campus comes after the basics.
   { id: "home", label: "Home", Panel: Hero },
+  { id: "work", label: "Work", Panel: WhatImBuilding },
+  { id: "path", label: "Experience", Panel: Experience },
+  { id: "about", label: "About", Panel: About },
+  { id: "contact", label: "Contact", Panel: Contact },
+  { id: "writing", label: "Writing", Panel: Ideas },
   { id: "world", label: "Explore World", Panel: WorldView },
   { id: "directory", label: "Directory", Panel: CampusDirectory },
-  { id: "work", label: "Work", Panel: WhatImBuilding },
-  { id: "path", label: "Path", Panel: Experience },
-  { id: "about", label: "About", Panel: About },
-  { id: "writing", label: "Writing", Panel: Ideas },
-  { id: "contact", label: "Contact", Panel: Contact },
 ] as const;
 
 export type TabId = (typeof TABS)[number]["id"];
@@ -51,8 +52,10 @@ export default function SiteTabs() {
   const select = useCallback((id: TabId, { focus = false } = {}) => {
     setActive(id);
     if (typeof window !== "undefined") {
-      const next = id === "home" ? " " : `#${id}`;
-      window.history.replaceState(null, "", id === "home" ? window.location.pathname : next);
+      const next = id === "home" ? window.location.pathname : `#${id}`;
+      const current = window.location.hash.replace("#", "") || "home";
+      // Push a history entry so the browser Back button returns to the previous tab.
+      if (current !== id) window.history.pushState(null, "", next);
       window.scrollTo({ top: 0, behavior: "auto" });
     }
     if (focus) tabRefs.current[id]?.focus();

@@ -194,13 +194,13 @@ const projectExhibits: CampusStop[] = [
     entrance: [8, 4],
     color: "#697caf",
     bullets: [
-      "Five agents build, challenge, and review an investigation.",
+      "AI agents build the case; a skeptic agent argues against it.",
       "Findings link back to the evidence behind them.",
       "A human reviews the recommendation and makes the final decision.",
     ],
-    technologies: ["TypeScript", "Anthropic", "Postgres", "Stripe"],
+    technologies: ["TypeScript", "Anthropic", "Postgres"],
     links: [
-      { label: "View project", href: "https://aml-sentinel-delta.vercel.app" },
+      { label: "Ask for a demo", href: "mailto:averyromain5@gmail.com?subject=AML%20Sentinel%20demo" },
     ],
   },
   {
@@ -224,7 +224,7 @@ const projectExhibits: CampusStop[] = [
   },
   {
     id: "stackr",
-    title: "Stackr",
+    title: "Stackwise",
     description: "Find the bank accounts and cards that fit your finances.",
     visual: "finance-kiosk",
     position: [8, 8],
@@ -238,7 +238,7 @@ const projectExhibits: CampusStop[] = [
     technologies: ["Personal finance", "Recommendation workflows"],
     links: [{ label: "View project", href: project("Stackwise").url! }],
     image: project("Stackwise").image,
-    imageAlt: "Stackr personal-finance questionnaire",
+    imageAlt: project("Stackwise").alt,
   },
   {
     id: "data",
@@ -352,7 +352,7 @@ const milestones = [
 const powerwashing: CampusStop = {
   id: "powerwashing",
   title: "Powerwashing",
-  description: "My hands-on work in powerwashing.",
+  description: "Powerwashing jobs, part of my entrepreneurship experience.",
   kind: "experience",
   group: "Entrepreneurship",
   visual: "powerwashing",
@@ -361,7 +361,7 @@ const powerwashing: CampusStop = {
   footprint: [2.2, 1.8],
   color: "#607d95",
   height: 0.8,
-  bullets: ["Powerwashing is part of my entrepreneurship experience."],
+  bullets: ["Hands-on work I've taken on outside school and football."],
   technologies: [],
   links: [],
 };

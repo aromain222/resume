@@ -3,83 +3,11 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useResume } from "./ResumeContext";
+import { contact, education, headline, jobs, leadership, skills } from "@/lib/resumeData";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const experience = [
-  {
-    title: "Murj",
-    role: "AI Implementation Engineer",
-    period: "June 2026 – Present",
-    summary: "Making finance work less manual.",
-    bullets: [
-      "Built internal tools that take repetitive finance work off the team’s plate",
-      "Automated AR reporting and monthly rollover from Sage 50 data",
-      "Worked with the finance team to map and automate the workflow end-to-end",
-    ],
-  },
-  {
-    title: "Sankofa",
-    role: "Co-Founder · Lead Engineer",
-    period: "May 2026 – Present",
-    summary: "Investment research and portfolio monitoring.",
-    bullets: [
-      "Built a 19-agent platform that researches investments and monitors a live portfolio",
-      "Connected news, sentiment, quantitative, and fundamental research into one workflow",
-      "Built a debate process that turns competing views into a documented buy, sell, or hold recommendation",
-      "Added monitoring and Slack alerts when the evidence changes a thesis",
-    ],
-  },
-  {
-    title: "CapitalBase",
-    role: "Founder",
-    period: "Aug 2025 – May 2026",
-    summary: "Financial research and modeling tools.",
-    bullets: [
-      "Built a pipeline that combines SEC filings, earnings reports, and market data",
-      "Built valuation and diligence workflows for DCF, LBO, comps, and M&A",
-      "Added live news and sentiment to the research process",
-      "Cut modeling time from hours to minutes by running research in parallel and reusing fetched data",
-    ],
-  },
-  {
-    title: "Caprae Capital",
-    role: "Private Equity Intern",
-    period: "June 2025 – Aug 2025",
-    summary: "Lower-middle-market M&A.",
-    bullets: [
-      "Researched 50+ founder-owned firms and built acquisition pipelines",
-      "Supported due diligence on $25M+ deals with models and investment materials",
-      "Analyzed comparable transactions and screened acquisition targets",
-    ],
-  },
-  {
-    title: "SoFi Sophomore Externship",
-    role: "Fintech Extern",
-    period: "June 2025",
-    summary: "1st Place — fintech product design.",
-    bullets: [
-      "Selected from under 5% of applicants for SoFi's competitive externship focused on fintech product innovation",
-      "Researched TAM, market trends, and Gen Z financial behavior to guide product design for a gamified literacy tool",
-      "Delivered a winning pitch to SoFi executives, earning 1st Place for strategic insight and execution",
-    ],
-  },
-];
-
-const skills = [
-  {
-    label: "Technical",
-    items: "Python · JavaScript · Next.js · React · Tailwind · SQL · Supabase · API Integration · Git · Prompt Engineering · Figma",
-  },
-  {
-    label: "Finance",
-    items: "Investment research · Agent coordination · Quantitative finance · Risk modeling · Market analysis",
-  },
-  {
-    label: "Business",
-    items: "CRM · Sales · Lead Research · Outreach · Product Positioning · Pipeline Building · Strategic Execution · AI Agents",
-  },
-];
+const experience = jobs.map((job) => ({ title: job.org, role: job.role, period: job.period, summary: job.summary, bullets: job.bullets }));
 
 export default function ResumeModal() {
   const { open, setOpen } = useResume();
@@ -130,12 +58,11 @@ export default function ResumeModal() {
                 </span>
                 <div className="flex items-center gap-5">
                   <a
-                    href="/resume"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/avery-romain-resume.pdf"
+                    download
                     className="group flex items-center gap-2 text-[11px] tracking-[0.15em] uppercase text-[#7a7068] hover:text-accent transition-colors duration-200 font-medium"
                   >
-                    Full Resume
+                    Download PDF
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" className="group-hover:translate-y-0.5 transition-transform duration-200">
                       <path d="M5 1v5.5M2.5 4.5L5 7l2.5-2.5M1 9h8" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -165,20 +92,22 @@ export default function ResumeModal() {
                     Avery Romain
                   </h1>
                   <p className="text-base text-accent font-semibold mb-5">
-                    Amherst student-athlete building tools for finance, data, and college sports.
+                    {headline}
                   </p>
                   <p className="text-xs text-[#7a7068] mb-3 tracking-wide">
-                    Amherst College · Class of 2027 · Political Science & Black Studies
+                    Amherst College · Class of 2027 · Political Science & Black Studies · {contact.location}
                   </p>
                   <div className="flex items-center gap-4 text-xs text-[#7a7068] flex-wrap">
                     <a href="mailto:averyromain5@gmail.com" className="hover:text-accent transition-colors duration-200">
                       averyromain5@gmail.com
                     </a>
                     <span className="text-[#d6d0c8]">·</span>
-                    <span>(650) 430-9759</span>
+                    <a href={`https://${contact.linkedin}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors duration-200">
+                      {contact.linkedin}
+                    </a>
                     <span className="text-[#d6d0c8]">·</span>
-                    <a href="https://linkedin.com/in/avery-romain" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors duration-200">
-                      linkedin.com/in/avery-romain
+                    <a href={`https://${contact.github}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors duration-200">
+                      {contact.github}
                     </a>
                   </div>
                 </motion.div>
@@ -193,7 +122,7 @@ export default function ResumeModal() {
                   <div className="flex items-start justify-between gap-6 flex-wrap">
                     <div>
                       <h3 className="text-sm font-bold text-[#0a0a0a] mb-1">Amherst College</h3>
-                      <p className="text-xs text-[#7a7068] mb-3">B.A. Political Science & Black Studies · Expected May 2027</p>
+                      <p className="text-xs text-[#7a7068] mb-3">{education.degree}</p>
                       <ul className="space-y-1.5">
                         <BulletPoint>Division III Football — Student Athlete</BulletPoint>
                         <BulletPoint>Alumni Outreach · Amherst Black Business Club</BulletPoint>
@@ -242,25 +171,19 @@ export default function ResumeModal() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease, delay: 0.5 }}
                 >
-                  <SectionLabel>Volunteer & Leadership</SectionLabel>
+                  <SectionLabel>Leadership</SectionLabel>
                   <div className="space-y-4">
-                    <div>
-                      <div className="flex items-baseline justify-between gap-4 mb-1 flex-wrap">
-                        <h3 className="text-sm font-bold text-[#0a0a0a]">Street Code Academy</h3>
-                        <span className="text-xs text-[#b0a898] font-mono shrink-0">East Palo Alto, CA</span>
+                    {leadership.map((item) => (
+                      <div key={item.org}>
+                        <div className="flex items-baseline justify-between gap-4 mb-1 flex-wrap">
+                          <h3 className="text-sm font-bold text-[#0a0a0a]">{item.org}</h3>
+                          {item.location && <span className="text-xs text-[#b0a898] font-mono shrink-0">{item.location}</span>}
+                        </div>
+                        <ul className="space-y-1.5">
+                          {item.bullets.map((b) => <BulletPoint key={b}>{b}</BulletPoint>)}
+                        </ul>
                       </div>
-                      <ul className="space-y-1.5">
-                        <BulletPoint>Mentored underserved students in coding, entrepreneurship, and digital skills</BulletPoint>
-                        <BulletPoint>Led workshops on software development fundamentals and business pitch creation</BulletPoint>
-                      </ul>
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-[#0a0a0a] mb-1">NCAA Football Student-Athlete</h3>
-                      <ul className="space-y-1.5">
-                        <BulletPoint>Competing at a high level while managing 20+ hours per week of training, film study, and competition</BulletPoint>
-                        <BulletPoint>Demonstrated discipline, resilience, and leadership balancing athletics with a full academic course load</BulletPoint>
-                      </ul>
-                    </div>
+                    ))}
                   </div>
                 </motion.div>
 
@@ -271,7 +194,7 @@ export default function ResumeModal() {
                   transition={{ duration: 0.35, ease, delay: 0.55 }}
                 >
                   <SectionLabel>Skills</SectionLabel>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {skills.map((s) => (
                       <div key={s.label}>
                         <p className="text-[11px] tracking-[0.18em] uppercase text-[#7a7068] font-semibold mb-2">{s.label}</p>
@@ -288,14 +211,13 @@ export default function ResumeModal() {
                   transition={{ duration: 0.35, ease, delay: 0.6 }}
                   className="pt-2 border-t border-black/[0.07] flex items-center justify-between flex-wrap gap-4"
                 >
-                  <p className="text-xs text-[#b0a898]">Open full resume — print or save as PDF from there.</p>
+                  <p className="text-xs text-[#b0a898]">One-page PDF, same as the version on <a href="/resume" className="underline hover:text-accent">/resume</a>.</p>
                   <a
-                    href="/resume"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/avery-romain-resume.pdf"
+                    download
                     className="group inline-flex items-center gap-3 px-5 py-2.5 bg-[#0a0a0a] text-white text-xs font-bold tracking-wide hover:bg-accent transition-colors duration-200"
                   >
-                    View Full Resume
+                    Download Resume (PDF)
                     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" className="group-hover:translate-y-0.5 transition-transform duration-200">
                       <path d="M5.5 1v6M2.5 5l3 3 3-3M1 10h9" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
