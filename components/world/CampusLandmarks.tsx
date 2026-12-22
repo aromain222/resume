@@ -961,6 +961,15 @@ export function Grounds() {
   );
 }
 
+// Screen-facing so the district name stays readable at any camera angle.
+const districtColors: Record<string, string> = {
+  Education: "#c9b27a",
+  Experience: "#9fc2b3",
+  Entrepreneurship: "#e0b85c",
+  Projects: "#a8d1b0",
+  Hobbies: "#d79a6c",
+};
+
 function DistrictSign({ sign }: { sign: (typeof campusDistricts)[number] }) {
   const { width, style } = sign;
   const boardY = 2.35;
@@ -975,8 +984,8 @@ function DistrictSign({ sign }: { sign: (typeof campusDistricts)[number] }) {
     {style === "formal" && <Block position={[0, 3.05, 0]} size={[width + 0.2, 0.18, 0.38]} color="#a67e54" />}
     {style === "broad" && <Block position={[0, boardY - 0.45, 0.13]} size={[width - 0.4, 0.04, 0.02]} color="#a67e54" />}
     {style === "trail" && <Block position={[0, 3.05, 0]} size={[0.38, 0.16, 0.38]} color="#a67e54" />}
-    <Html transform position={[0, boardY, 0.125]} distanceFactor={10} style={{ pointerEvents: "none" }} zIndexRange={[2, 0]}>
-      <span className="campus-district" style={{ width: (width - 0.8) * 40, fontSize: sign.label === "Entrepreneurship" ? 28 : undefined }}>{sign.label}</span>
+    <Html position={[sign.label === "Projects" ? -1.6 : 0, boardY + 1.6, 0]} center style={{ pointerEvents: "none" }} zIndexRange={[2, 0]}>
+      <span className="campus-district" style={{ ["--district" as string]: districtColors[sign.label] }}>{sign.label}</span>
     </Html>
   </group>;
 }

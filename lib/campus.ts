@@ -545,10 +545,10 @@ export type CampusZone = {
 };
 // Ground treatments define districts without moving destinations or closing the campus.
 export const campusZones: CampusZone[] = [
-  { group: "Education", color: "#89977d", polygon: [[2, -16.5], [14.8, -16.5], [14.8, 1.4], [2, 1.4]] },
+  { group: "Education", color: "#919c7a", polygon: [[2, -16.5], [14.8, -16.5], [14.8, 1.4], [2, 1.4]] },
   {
     group: "Experience",
-    color: "#788b7c",
+    color: "#76918a",
     polygon: [
       [-38, -34],
       [38, -34],
@@ -560,7 +560,7 @@ export const campusZones: CampusZone[] = [
   },
   {
     group: "Entrepreneurship",
-    color: "#858767",
+    color: "#8f8c63",
     polygon: [
       [-38, -10],
       [-28, -10],
@@ -573,7 +573,7 @@ export const campusZones: CampusZone[] = [
   },
   {
     group: "Projects",
-    color: "#789781",
+    color: "#7a9e83",
     polygon: [
       [7, 1.6],
       [26, 1.6],

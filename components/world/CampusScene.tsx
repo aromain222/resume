@@ -1,5 +1,6 @@
 "use client";
 
+import CampusShrubs from "./CampusShrubs";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import { useEffect, useRef, type MutableRefObject } from "react";
@@ -292,6 +293,7 @@ export default function CampusScene(props: Props) {
         shadow-bias={-0.0005}
       />
       <Grounds />
+      <CampusShrubs />
       {!props.visited.has("amherst") && campusStartPath.flatMap((path, segment) => {
         const count = Math.ceil(Math.hypot(path.to[0] - path.from[0], path.to[1] - path.from[1]));
         return Array.from({ length: count }, (_, i) => <Block key={`${segment}:${i}`} position={[path.from[0] + (path.to[0] - path.from[0]) * i / count, 0.18, path.from[1] + (path.to[1] - path.from[1]) * i / count]} size={[0.18, 0.06, 0.18]} color="#f5d292" emissive="#b99347" />);
