@@ -46,3 +46,6 @@ next-env.d.ts
 .playwright-cli/
 .impeccable/
 output/playwright/
+
+# local audit screenshots and reports
+/output/
