@@ -245,8 +245,25 @@
   font-size: 12px;
   margin-top: 4px;
 }
+.mapModes {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+}
+.mapModes button {
+  flex: 1;
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 12px;
+  border-radius: 7px;
+}
+.mapModes button[aria-pressed="true"] {
+  background: #263c35;
+  color: white;
+}
 .mapDiagram {
-  height: 90px;
+  height: 215px;
   margin: 12px 0;
   background: #e5e9df;
   border-radius: 6px;
@@ -680,3 +697,6 @@
     font-size: 30px;
   }
 }
+
+.mapPin { cursor: pointer; }
+.mapPin:hover circle:last-of-type { fill: #aa3b59; }

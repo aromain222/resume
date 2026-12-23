@@ -16,6 +16,8 @@ export type Project = {
   url?: string;
   image?: string;
   alt?: string;
+  /** Short muted screen recording of the real app, played in place of the still. */
+  video?: string;
   /** Shown instead of a screenshot when there's no public URL to capture one from. */
   placeholderTag?: string;
   /**
@@ -36,8 +38,9 @@ export const projects: Project[] = [
     description:
       "Built for college staffs working the portal. You set the position needs, it ranks who fits, and the shortlist stays in one place.",
     url: "https://jal-football.vercel.app",
-    image: "/work/portal.png",
-    alt: "The Transfer Portal dashboard: 638 indexed players, active position needs, and a shortlist of six.",
+    image: "/work/portal.webp",
+    video: "/work/portal-demo.mp4",
+    alt: "Transfer Portal review mode: an edge rusher with a fit score of 93, the reasons he fits the need, his stats, and pass, save, or shortlist buttons.",
     category: "College football",
     status: "Live",
     proof: "638 players indexed",
@@ -46,10 +49,11 @@ export const projects: Project[] = [
     title: "Stackwise",
     tagline: "A better starting point for your finances.",
     description:
-      "Answer eight questions and it returns the checking, savings, credit, and investing accounts that actually fit you, with the reason each one won.",
+      "Answer ten quick questions and it returns the checking, savings, credit, and investing accounts that actually fit you, with the reason each one won.",
     url: "https://stackr-silk.vercel.app",
-    image: "/work/stackwise.png",
-    alt: "Stackwise: an eight-question flow that returns a specific checking, savings, credit, and investing stack.",
+    image: "/work/stackwise.webp",
+    video: "/work/stackwise-demo.mp4",
+    alt: "Stackwise results: a Foundation Builder profile with a plain-English explanation and the recommended checking, savings, and credit accounts.",
     category: "Personal finance",
     status: "Live",
     proof: "No account needed",
@@ -60,8 +64,9 @@ export const projects: Project[] = [
     description:
       "Upload a CSV and ask a question in plain English. It answers with the table, the chart, and the SQL it ran to get there.",
     url: "https://sql-beta-roan.vercel.app",
-    image: "/work/datachat.png",
-    alt: "DataChat: a CSV upload panel above four example finance questions in plain English.",
+    image: "/work/datachat.webp",
+    video: "/work/datachat-demo.mp4",
+    alt: "DataChat answering 'Average churn rate by segment' on an uploaded CSV with a bar chart of SMB, Mid-Market, and Enterprise churn.",
     category: "Data tooling",
     status: "Live",
     proof: "Shows the SQL it ran",
@@ -82,6 +87,9 @@ export const projects: Project[] = [
     description:
       "Takes a flagged transaction from an anti-money-laundering system and has AI agents build the case for escalating it while a separate skeptic agent argues against. Every finding cites its evidence, and a person makes the final call.",
     placeholderTag: "Analyst · Investigator · Skeptic · Reviewer",
+    image: "/work/aml-sentinel.webp",
+    video: "/work/aml-sentinel-demo.mp4",
+    alt: "AML Sentinel case review on a synthetic structuring case: a scenario score of 82 and evidence claims, each linked to the source transactions.",
     pipeline: [
       "Alert",
       "Context Builder",

@@ -5,6 +5,9 @@
 // Scope: this section only. Procedural geometry, quiet camera, existing type/colors.
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { projects } from "@/lib/portfolioData";
+import ModelExample from "../ModelExample";
+
 import {
   Component,
   useCallback,
@@ -25,6 +28,11 @@ import {
 import { useTabNavigation } from "../TabNavigationContext";
 import type { TravelRequest } from "./CampusScene";
 import styles from "./campus.module.css";
+
+function demoFor(stop: CampusStop) {
+  if (stop.id === "amherst") return { title: "TrenchVision", video: "/work/trenchvision-demo.mp4", image: "/work/trenchvision-poster.jpg" };
+  return projects.find(project => project.title === (stop.id === "finance" ? "Financial Modeling Engine" : stop.title));
+}
 
 const Scene = dynamic(() => import("./CampusScene"), { ssr: false });
 const HobbyGame = dynamic(() => import("./HobbyGame"), {
@@ -59,6 +67,7 @@ function DetailPanel({
 }) {
   const panel = useRef<HTMLElement>(null);
   const [gameOpen, setGameOpen] = useState(false);
+  const demo = demoFor(stop);
   const { goTo } = useTabNavigation();
   useEffect(() => {
     const previous =
@@ -84,7 +93,7 @@ function DetailPanel({
         if (event.key !== "Tab") return;
         const elements = Array.from(
           panel.current?.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), a[href], input:not([disabled]), summary, [tabindex="0"]',
+            'button:not([disabled]), a[href], input:not([disabled]), summary, video[controls], [tabindex="0"]',
           ) ?? [],
         );
         const first = elements[0],
@@ -142,7 +151,13 @@ function DetailPanel({
           </div>
         </div>
       )}
-      {stop.image && (
+      {demo?.video ? (
+        <>
+          <h3 className="mb-2 text-sm font-medium">{demo.title} demo</h3>
+          <video key={demo.video} className={styles.projectImage} aria-label={demo.title + " demo"}
+            src={demo.video} poster={demo.image} controls playsInline preload="none" />
+        </>
+      ) : stop.id === "finance" ? <ModelExample /> : stop.image && (
         <Image
           src={stop.image}
           alt={stop.imageAlt ?? stop.title}
@@ -224,6 +239,7 @@ export default function CampusExplorer() {
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
   const [listMode, setListMode] = useState(false);
+  const [demosOnly, setDemosOnly] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [engaged, setEngaged] = useState(false);
@@ -271,6 +287,15 @@ export default function CampusExplorer() {
     setHovered(null);
     setMapOpen(false);
   }, [visit]);
+  function chooseStop(stop: CampusStop) {
+    if (demosOnly) return select(stop);
+    setEngaged(true);
+    setTravel({ x: stop.entrance[0], z: stop.entrance[1], sequence: ++sequence.current });
+    setHovered(null);
+    setMapOpen(false);
+    if (!desktop) select(stop);
+    else viewport.current?.focus({ preventScroll: true });
+  }
   const ground = useCallback((x: number, z: number) => {
     setTravel({ x, z, sequence: ++sequence.current, walk: true });
     viewport.current?.focus({ preventScroll: true });
@@ -505,7 +530,11 @@ export default function CampusExplorer() {
                   <X size={18} />
                 </button>
               </div>
-              <p>Choose a destination to travel there.</p>
+              <div className={styles.mapModes}>
+                <button aria-pressed={!demosOnly} onClick={() => setDemosOnly(false)}>Explore</button>
+                <button aria-pressed={demosOnly} onClick={() => setDemosOnly(true)}>Project demos</button>
+              </div>
+              <p>{demosOnly ? "Choose a project to open its demo." : "Pick a numbered stop to travel there."}</p>
               <div className={styles.mapDiagram} aria-hidden="true">
                 <svg
                   viewBox={`${-CAMPUS_BOUNDS.x - 2} ${-CAMPUS_BOUNDS.z - 2} ${CAMPUS_BOUNDS.x * 2 + 4} ${CAMPUS_BOUNDS.z * 2 + 4}`}
@@ -531,20 +560,25 @@ export default function CampusExplorer() {
                       strokeWidth={path.width}
                     />
                   ))}
-                  {campus.map((stop) => (
-                    <rect
-                      key={stop.id}
-                      x={stop.position[0] - 1.5}
-                      y={stop.position[1] - 1.5}
-                      width="3"
-                      height="3"
-                      rx="0.4"
-                      fill={stop.color}
-                    />
+                  {campus.map((stop,index) => demosOnly && !demoFor(stop) ? null : (
+                    <g key={stop.id} className={styles.mapPin} onClick={() => chooseStop(stop)} transform={`translate(${stop.position.join(" ")})`}>
+                      <title>{demosOnly ? demoFor(stop)?.title : stop.title}</title>
+                      <circle r="3.1" fill="transparent" />
+                      <circle r="2.45" fill={visited.has(stop.id) ? "#773549" : "#263c35"} stroke="#fff" strokeWidth=".32" />
+                      <text y=".85" fontSize="2.55" fill="white" textAnchor="middle">{index+1}</text>
+                    </g>
                   ))}
                 </svg>
               </div>
-              {campusGroups.map((group) => (
+              {demosOnly ? campus.map((stop,index) => {
+                const demo = demoFor(stop);
+                return demo && (
+                  <button key={stop.id} className={styles.mapDestination} onClick={() => select(stop)}>
+                    <span>{index+1} · {demo.title}</span>
+                    <strong>{demo.video ? "Play ▷" : "Try →"}</strong>
+                  </button>
+                );
+              }) : campusGroups.map((group) => (
                 <section key={group}>
                   <h3 className={styles.groupTitle}>{group}</h3>
                   {campus
@@ -553,20 +587,9 @@ export default function CampusExplorer() {
                       <button
                         key={stop.id}
                         className={styles.mapDestination}
-                        onClick={() => {
-                          setEngaged(true);
-                          setTravel({
-                            x: stop.entrance[0],
-                            z: stop.entrance[1],
-                            sequence: ++sequence.current,
-                          });
-                          setHovered(null);
-                          setMapOpen(false);
-                          if (!desktop) select(stop);
-                          viewport.current?.focus({ preventScroll: true });
-                        }}
+                        onClick={() => chooseStop(stop)}
                       >
-                        {stop.title}
+                        <span>{campus.indexOf(stop)+1} · {stop.title}</span>
                         <ArrowRight size={15} />
                       </button>
                     ))}

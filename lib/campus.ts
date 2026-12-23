@@ -231,7 +231,7 @@ const projectExhibits: CampusStop[] = [
     entrance: [8, 10],
     color: "#73a071",
     bullets: [
-      "Answer eight questions about your financial needs.",
+      "Answer ten quick questions about your financial needs.",
       "Get a personalized checking, savings, credit, and investing stack.",
       "See the reason each recommendation fits.",
     ],

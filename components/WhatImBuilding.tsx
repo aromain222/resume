@@ -3,6 +3,7 @@
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
+import ModelExample from "./ModelExample";
 import { projects, type Project } from "@/lib/portfolioData";
 
 function StatusMark({ status }: { status: Project["status"] }) {
@@ -15,6 +16,11 @@ function StatusMark({ status }: { status: Project["status"] }) {
 }
 
 function Shot({ project, priority }: { project: Project; priority?: boolean }) {
+  if (project.title === "Financial Modeling Engine") return <ModelExample />;
+  if (project.video) return (
+    <video controls playsInline preload="none" poster={project.image} src={project.video}
+      aria-label={project.title + " demo"} className="block aspect-[16/10] w-full border border-line bg-black object-contain" />
+  );
   if (!project.image) {
     /* No public URL to screenshot: the panel states that plainly instead of faking a preview. */
     return (
@@ -46,6 +52,7 @@ function Shot({ project, priority }: { project: Project; priority?: boolean }) {
         priority={priority}
         className="object-cover object-top transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
       />
+
     </Reveal>
   );
 }
@@ -61,7 +68,7 @@ function ProjectMeta({ project, large }: { project: Project; large?: boolean }) 
         >
           {project.title}
         </h3>
-        {project.url && (
+        {project.url && !project.video && (
           <span
             aria-hidden
             className="mt-1 shrink-0 text-lg text-bone-faint transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-maroon"
@@ -107,6 +114,12 @@ function ProjectBlock({
     </div>
   );
 
+  if (project.video) return (
+    <div className="group block">
+      {inner}
+      {project.url && <a className="stage-link mt-3 inline-block text-sm text-maroon" href={project.url} target="_blank" rel="noopener noreferrer">Open {project.title} ↗</a>}
+    </div>
+  );
   if (!project.url) {
     return <div className="group block">{inner}</div>;
   }
