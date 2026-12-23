@@ -23,6 +23,7 @@ export type TravelRequest = {
   walk?: boolean;
 };
 type Props = {
+  zoom: number;
   visited: ReadonlySet<string>;
   activeId: string | null;
   onHover: (id: string | null) => void;
@@ -47,8 +48,9 @@ function RendererLifecycle({ onFailure }: { onFailure: () => void }) {
   return null;
 }
 
-function Walker({ paused, reducedMotion, travel, onNearby, viewport }: Props) {
+function Walker({ zoom, paused, reducedMotion, travel, onNearby, viewport }: Props) {
   const avatar = useRef<Group>(null);
+  const arms = useRef<Group>(null);
   const legs = useRef<Group>(null);
   const keys = useRef(new Set<string>());
   const position = useRef(new Vector3(PLAYER_START[0], 0, PLAYER_START[1]));
@@ -178,18 +180,24 @@ function Walker({ paused, reducedMotion, travel, onNearby, viewport }: Props) {
             : Math.sin(state.clock.elapsedTime * 12 + i * Math.PI) *
               Math.min(speed * 0.09, 0.5);
       });
+    arms.current?.children.forEach((arm, index) => {
+      arm.rotation.x = -(legs.current?.children[index]?.rotation.x ?? 0) * 0.78;
+    });
     // On narrow screens show the local neighborhood; Map reaches the rest.
-    const framing = size.width < 600 ? 1 : Math.max(1, 1.7 / (size.width / size.height));
+    const framing = zoom === 0
+      ? (size.width < 600 ? 1 : Math.max(1, 1.7 / (size.width / size.height)))
+      : zoom === 1 ? 0.57 : 0.32;
+    const follow = zoom === 0 ? 0.65 : 1;
     target.current.set(
-      p.x * 0.65 + 40 * framing,
+      p.x * follow + 40 * framing,
       44 * framing,
-      p.z * 0.65 + 40 * framing,
+      p.z * follow + 40 * framing,
     );
     camera.position.lerp(
       target.current,
       reducedMotion ? 1 : 1 - Math.exp(-3 * dt),
     );
-    target.current.set(p.x * 0.65, 0, p.z * 0.65);
+    target.current.set(p.x * follow, 0, p.z * follow);
     look.current.lerp(
       target.current,
       reducedMotion ? 1 : 1 - Math.exp(-3 * dt),
@@ -247,14 +255,15 @@ function Walker({ paused, reducedMotion, travel, onNearby, viewport }: Props) {
           </group>
         ))}
       </group>
-      {[-0.32, 0.32].map((x) => (
-        <Block
-          key={x}
-          position={[x, 0.94, 0]}
-          size={[0.15, 0.6, 0.2]}
-          color="#aa7659"
-        />
-      ))}
+      <group ref={arms} position={[0, 1.18, 0]}>
+        {[-0.32, 0.32].map((x) => (
+          <group key={x} position={[x, 0, 0]}>
+            <Block position={[0, -0.04, 0]} size={[0.19, 0.27, 0.28]} color="#773e3c" />
+            <Block position={[0, -0.15, 0]} size={[0.195, 0.045, 0.285]} color="#f4e5c7" />
+            <Block position={[0, -0.33, 0.02]} size={[0.15, 0.32, 0.18]} color="#aa7659" />
+          </group>
+        ))}
+      </group>
     </group>
   );
 }
@@ -280,13 +289,13 @@ export default function CampusScene(props: Props) {
       <ambientLight intensity={0.6} />
       <hemisphereLight args={["#d5e4f2", "#a99572", 1.1]} />
       <directionalLight
-        position={[-16, 18, 8]}
+        position={[-38, 52, 24]}
         intensity={2}
         color="#ffd39a"
         castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-48}
-        shadow-camera-right={48}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-54}
+        shadow-camera-right={54}
         shadow-camera-top={48}
         shadow-camera-bottom={-48}
         shadow-camera-far={150}

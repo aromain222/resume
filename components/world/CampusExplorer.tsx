@@ -240,6 +240,7 @@ export default function CampusExplorer() {
   const [ready, setReady] = useState(false);
   const [listMode, setListMode] = useState(false);
   const [demosOnly, setDemosOnly] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const [mapOpen, setMapOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [engaged, setEngaged] = useState(false);
@@ -267,6 +268,15 @@ export default function CampusExplorer() {
     [],
   );
   const [nearby, setNearby] = useState<string | null>(null);
+  const playerDot = useRef<SVGGElement>(null);
+  useEffect(() => {
+    if (!mapOpen) return;
+    const coords = viewport.current?.dataset;
+    if (coords?.playerX && coords.playerZ) {
+      playerDot.current?.setAttribute("transform", `translate(${coords.playerX} ${coords.playerZ})`);
+      playerDot.current?.setAttribute("visibility", "visible");
+    }
+  }, [mapOpen]);
   const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set());
   const visit = useCallback((id: string | null) => {
     if (id) setVisited((previous) => previous.has(id) ? previous : new Set([...previous, id]));
@@ -442,6 +452,7 @@ export default function CampusExplorer() {
         >
           <SceneBoundary onFailure={fail}>
             <Scene
+              zoom={zoom}
               visited={visited}
               activeId={selected?.id ?? active?.id ?? null}
               onHover={hover}
@@ -465,6 +476,17 @@ export default function CampusExplorer() {
           <div className={styles.sceneCaption} aria-hidden="true">
             AMHERST ’27 · AVERY ROMAIN
           </div>
+          {ready && !mapOpen && !selected && (
+            <div className={styles.cameraModes} role="group" aria-label="Campus camera">
+              {["Wide", "Follow", "Close"].map((mode, index) => (
+                <button key={mode} aria-pressed={zoom === index}
+                  onClick={() => {
+                    setZoom(index);
+                    viewport.current?.focus({ preventScroll: true });
+                  }}>{mode}</button>
+              ))}
+            </div>
+          )}
           {desktop && active && !mapOpen && !selected && (
             <aside
               className={styles.preview}
@@ -490,7 +512,7 @@ export default function CampusExplorer() {
               </ul>
               <div>
                 <button onClick={() => select(active)}>
-                  {active.game ? "Take a break" : "Read more"} <kbd>E</kbd>
+                  {active.game ? "Take a break" : demoFor(active) ? "View demo" : "Read more"} <kbd>E</kbd>
                 </button>
                 {active.links.find((link) =>
                   link.href.startsWith("https:"),
@@ -568,7 +590,14 @@ export default function CampusExplorer() {
                       <text y=".85" fontSize="2.55" fill="white" textAnchor="middle">{index+1}</text>
                     </g>
                   ))}
+                  <g ref={playerDot} visibility="hidden" pointerEvents="none">
+                    <circle r="3.4" fill="#1565bb" fillOpacity=".22" />
+                    <circle r="1.7" fill="#1565bb" stroke="white" strokeWidth=".65" />
+                  </g>
                 </svg>
+              </div>
+              <div className={styles.mapLegend}>
+                <span>You are here</span><span>{visited.size} / {campus.length} visited</span>
               </div>
               {demosOnly ? campus.map((stop,index) => {
                 const demo = demoFor(stop);

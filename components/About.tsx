@@ -1,70 +1,79 @@
 "use client";
 
 import Image from "next/image";
-import SectionHeading from "./SectionHeading";
-import Reveal from "./Reveal";
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import { bio } from "@/lib/portfolioData";
+import SectionHeading from "./SectionHeading";
+
+const HobbyGame = dynamic(() => import("./world/HobbyGame"), {
+  loading: () => <p role="status">Opening the kitchen…</p>,
+});
+
+const dishes = [
+  ["Jerk chicken", ".........ww.","..bbb...ww..",".brrrb.w....","bbrbrbb.....","brbrbrb.....",".brbrb......","..bbb......."],
+  ["Curry chicken", "....g..g....","..wwgwygyy..",".wwwyyoyroy.","byyyoyyyyoyb",".bwwwwwwwwb.","..bssssssb..","...bbbbbb..."],
+  ["Steak", "....bbbbbb..","..bbrrrrrrb.",".brrbrrbrrrb","brrbryybrrrb","brrbrrbrrrb.",".brrrbrrbb..","..bbbbbb...."],
+] as const;
+const colors: Record<string,string> = {
+  w:"#fff4cb", g:"#92c76e", b:"#61303a", r:"#da6841", y:"#ffc352", o:"#d47820", s:"#94c5cd",
+};
+
+function Dish({ rows }: { rows: readonly string[] }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 12 7" className="w-12 shrink-0" shapeRendering="crispEdges">
+      {rows.flatMap((row, y) => [...row].map((cell, x) => cell === "." ? null :
+        <rect key={y*12+x} x={x} y={y} width="1" height="1" fill={colors[cell]} />
+      ))}
+    </svg>
+  );
+}
 
 export default function About() {
-  const [illustration, setIllustration] = useState(false);
+  const [cooking, setCooking] = useState(false);
+  const [miniature, setMiniature] = useState(false);
   return (
-    <section
-      id="about"
-      aria-label="About"
-      className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-16 lg:py-28"
-    >
-      <div className="mb-10">
+    <section id="about" aria-label="About" className="mx-auto max-w-[1360px] px-5 py-16 sm:px-10 lg:px-16">
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
         <SectionHeading>About</SectionHeading>
+        <button type="button" className="cursor-pointer font-mono text-sm underline underline-offset-4"
+          onClick={() => setMiniature(!miniature)}>
+          {miniature ? "View pixel art" : "View Blender model"}
+        </button>
       </div>
-
-      <Reveal variant="fade" className="max-w-[60ch]">
-        {bio.map((paragraph) => (
-          <p key={paragraph} className="text-base leading-[1.7] text-bone-soft sm:text-lg">
-            {paragraph}
-          </p>
-        ))}
-        <p className="mt-6 text-base leading-[1.7] text-bone-soft sm:text-lg">
-          Outside of the apps and the film room, this is what I&rsquo;m into.
-        </p>
-      </Reveal>
-
-      <Reveal variant="fade" delay={0.1} className="mt-10 max-w-[1180px]">
-        <div role="group" aria-label="Artwork style" className="mb-4 flex gap-2">
-          {["Diorama", "Illustration"].map((style, index) => (
-            <button
-              key={style}
-              type="button"
-              aria-pressed={illustration === (index === 1)}
-              onClick={() => setIllustration(index === 1)}
-              className="cursor-pointer rounded-full border border-line px-4 py-2 text-sm text-bone hover:border-maroon aria-pressed:bg-bone aria-pressed:text-stage"
-            >
-              {style}
+      <div className="border-4 border-[#26203c] bg-[#26203c] shadow-[6px_6px_0_#b3a3bb]">
+        <div className="overflow-x-auto" tabIndex={miniature ? undefined : 0} role="region" aria-label="Avery’s interests">
+          <Image src={miniature ? "/images/about-courtyard.webp" : "/images/about-pixel.webp"}
+            width={miniature ? 960 : 2172} height={miniature ? 540 : 724}
+            className={miniature ? "block w-full" : "block w-full min-w-[720px] max-w-none"}
+            alt={miniature ? "A miniature court, gym and desk around a brick maple tree." : "Itachi, Killer Bee and Infernape at a sunset basketball court beside a bonsai, controller and football."} />
+        </div>
+        {!miniature && <p className="px-4 pt-3 font-mono text-xs text-[#ffd690] min-[768px]:hidden">Scroll across the court →</p>}
+        <div className="grid gap-8 p-5 text-[#fff1d9] sm:p-8 lg:grid-cols-[1.45fr_1fr] lg:gap-12">
+          <div className="max-w-[56ch] space-y-4 text-[16px] leading-relaxed">
+            <h3 className="font-mono text-xl font-bold text-[#ffd690]">Avery Romain</h3>
+            <p>I&rsquo;m from San Mateo, California. I play D-line at Amherst, where I study political science and Black studies.</p>
+            <p>I think I get held on every play. I built TrenchVision to see if AI would disagree.</p>
+            <p>If you&rsquo;re wondering who made the cut for the pixel art, that&rsquo;s Itachi, Killer Bee, and Infernape. I squeezed in the LEGO bonsai and the 911, too.</p>
+          </div>
+          <div className="border-t-2 border-dashed border-[#76668e] pt-5 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-8">
+            <h3 className="font-mono text-xl font-bold text-[#ffd690]">Avery&rsquo;s kitchen</h3>
+            <p className="mt-2">If I&rsquo;m cooking, it&rsquo;s probably one of these.</p>
+            <ul className="my-4 space-y-3 font-mono text-sm">
+              {dishes.map(([name,...rows]) => (
+                <li key={name} className="flex items-center gap-4"><Dish rows={rows} />{name}</li>
+              ))}
+            </ul>
+            <button type="button" aria-expanded={cooking} aria-controls="about-kitchen"
+              onClick={() => setCooking(!cooking)}
+              className="cursor-pointer bg-[#ffd690] px-4 py-3 font-mono text-sm font-bold text-[#26203c] shadow-[3px_3px_0_#c35851] hover:bg-[#fff1d9]">
+              {cooking ? "Close kitchen" : "▶ Play cooking game"}
             </button>
-          ))}
+            <div id="about-kitchen">
+              {cooking && <div className="mt-5 bg-stage px-4 pb-5"><HobbyGame game="cooking" reducedMotion /></div>}
+            </div>
+          </div>
         </div>
-        <div
-          className="overflow-x-auto border border-line focus-visible:outline-2 focus-visible:outline-maroon"
-          role="region"
-          aria-label="Interests panorama"
-          tabIndex={illustration ? 0 : undefined}
-        >
-          <Image
-            src={illustration ? "/images/about-interests.webp" : "/images/about-courtyard.webp"}
-            width={illustration ? 2172 : 960}
-            height={illustration ? 724 : 540}
-            className={illustration ? "block h-auto w-full min-w-[780px] max-w-none" : "block h-auto w-full"}
-            alt={illustration
-              ? "Itachi, Killer Bee and Infernape beside a sunset basketball court, with a home gym, brick bonsai, model Porsche, controller and football."
-              : "A miniature basketball court, weight room and gaming desk surround a red LEGO maple. A football helmet sits on the bench and a white brick-built sports car sits above the desk."}
-          />
-        </div>
-        {illustration && (
-          <p className="mt-2 text-xs text-bone-soft min-[828px]:hidden">
-            Scroll sideways to see the full illustration →
-          </p>
-        )}
-      </Reveal>
+      </div>
     </section>
   );
 }
